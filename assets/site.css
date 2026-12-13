@@ -93,18 +93,29 @@ p{margin:0 0 1em}
 @media(max-width:1060px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:520px){.cards{grid-template-columns:1fr}}
 
+/* box clock */
+.box{padding-top:0}
+.box-inner{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:clamp(24px,4vw,56px);align-items:center;background:var(--card);border:1px solid var(--line);border-radius:28px;padding:clamp(16px,2.5vw,28px)}
+.box-pic{margin:0;border-radius:20px;overflow:hidden;aspect-ratio:1}
+.box-pic img{width:100%;height:100%;object-fit:cover}
+.box h2{font-size:clamp(26px,3vw,36px)}
+.dots{list-style:none;padding:0;margin:0 0 24px;display:flex;flex-wrap:wrap;gap:8px 16px;font-size:15px;color:var(--soft)}
+.dots li{display:flex;align-items:center;gap:6px}
+.dots li::before{content:"";width:16px;height:16px;border-radius:50%;background:var(--c);box-shadow:0 0 0 1.5px var(--line)}
+@media(max-width:700px){.box-inner{grid-template-columns:1fr}}
+
 /* colors */
 .colors{background:var(--alt)}
 .colors-inner{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,72px);align-items:center}
-.seg{display:inline-flex;flex-wrap:wrap;gap:4px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px;margin:10px 0 22px}
-.seg button{min-height:44px;padding:0 20px;border:0;border-radius:999px;background:transparent;color:var(--soft);font:900 16px Lato,sans-serif;cursor:pointer}
+.seg{display:inline-flex;flex-wrap:nowrap;max-width:100%;overflow-x:auto;gap:4px;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:4px;margin:10px 0 22px}
+.seg button{flex:none;min-height:44px;padding:0 clamp(10px,1.4vw,18px);border:0;border-radius:999px;background:transparent;color:var(--soft);font:900 16px Lato,sans-serif;cursor:pointer}
 .seg button[aria-selected=true]{background:var(--navy);color:#fff}
 .swatches{display:flex;flex-wrap:wrap;gap:12px}
 .swatches button{width:48px;height:48px;border-radius:50%;border:3px solid var(--alt);box-shadow:0 0 0 1.5px var(--line);cursor:pointer;background:var(--c)}
 .swatches button[aria-checked=true]{box-shadow:0 0 0 3px var(--ink)}
 .pick{margin-top:22px;font-weight:700;color:var(--ink)}
 .pick a{color:var(--cta)}
-.color-pic{margin:0;background:#fff;border-radius:28px;overflow:hidden;aspect-ratio:800/771}
+.color-pic{margin:0;background:#DADBE0;border-radius:28px;overflow:hidden;aspect-ratio:1}
 .color-pic img{width:100%;height:100%;object-fit:cover;transition:opacity .2s}
 @media(max-width:760px){.colors-inner{grid-template-columns:1fr}}
 

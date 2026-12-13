@@ -56,11 +56,13 @@
   /* Colors */
   const colors = [['red', '#D5262C'], ['yellow', '#E9C83A'], ['white', '#ECECE8'], ['green', '#1E9C5C'], ['black', '#25252B'], ['orange', '#EE6B1E']];
   let robot = 'juno', color = 'orange';
-  $('#robots').innerHTML = pals.map(p => `<button role="tab" id="r-${p[0]}" aria-selected="${p[0] === robot}">${p[1]}</button>`).join('');
+  const pickers = pals.concat([['box', 'Box']]);
+  $('#robots').innerHTML = pickers.map(p => `<button role="tab" id="r-${p[0]}" aria-selected="${p[0] === robot}">${p[1]}</button>`).join('');
   $('#swatches').innerHTML = colors.map(c => `<button role="radio" id="c-${c[0]}" aria-label="${c[0]}" aria-checked="${c[0] === color}" style="--c:${c[1]}"></button>`).join('');
   const img = $('#colorimg');
   const paint = () => {
-    const name = pals.find(p => p[0] === robot)[1];
+    const name = pickers.find(p => p[0] === robot)[1];
+    $('#pickname').nextElementSibling.href = robot === 'box' ? 'https://www.etsy.com/listing/4635210936' : ETSY;
     img.style.opacity = .4;
     const n = new Image();
     n.onload = () => { img.src = n.src; img.alt = `${name} in ${color}`; img.style.opacity = 1; };
