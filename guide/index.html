@@ -66,6 +66,8 @@
   .day div { display: grid; grid-template-columns: 112px 1fr; gap: 14px; padding: 12px 0; border-bottom: 1px dashed var(--line); }
   .day div:last-child { border-bottom: 0; }
   .day b { color: var(--navy); }
+  header a.home { display: inline-block; border-radius: 10px; }
+  footer a.back { display: inline-flex; align-items: center; min-height: 44px; padding: 0 22px; border-radius: 999px; background: var(--red); color: #fff; font-weight: 700; font-size: 15px; text-decoration: none; }
   footer { margin-top: 56px; color: var(--muted); font-size: 13px; text-align: center; }
   @media (max-width: 520px) { th { width: 44%; } .day div { grid-template-columns: 84px 1fr; } h2 { font-size: 23px; } }
 </style>
@@ -73,7 +75,7 @@
 <body>
 <div class="wrap">
 <header>
-  <img src="../img/savvi-pals-logo.png" alt="savvi pals">
+  <a class="home" href="../" aria-label="savvi pals home page"><img src="../img/savvi-pals-logo.png" alt="savvi pals"></a>
   <p>Your bedside buddy. The full guide.</p>
 </header>
 
@@ -317,6 +319,7 @@
 <p>Indoor use only. Keep dry. Not a toy; keep away from children under 12. Wipe with a dry, soft cloth.</p>
 
 <footer>
+  <p><a class="back" href="../">← Back to savvipals.com</a></p>
   <p>savvi pals. Your bedside buddy.</p>
   <p>Weather: National Weather Service and Environment and Climate Change Canada. Locations: GeoNames (CC BY 4.0). On this day: Wikipedia (CC BY-SA).</p>
 </footer>
