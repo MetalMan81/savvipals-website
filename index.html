@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>savvi pals</title>
+<meta name="claude:search" content="Landing page draft for savvi pals, small 3D-printed robot bedside clocks with an animated face that acts out the weather. Visitors try the weather faces, pick a robot and color, compare day and night mode with a slider, and follow links to buy on Etsy. Bright white and navy product site with red buttons and a dark night section.">
+<meta name="description" content="savvi pals are tiny Wi-Fi robot clocks with an animated face that wakes up with you and acts out the weather. Four pals, six colors, handmade in Georgia.">
+<meta property="og:title" content="savvi pals: the bedside clock that wakes up with you">
+<meta property="og:description" content="Tiny Wi-Fi robot clocks with a face that acts out the weather. Four pals, six colors, handmade in Georgia.">
+<meta property="og:image" content="assets/img/og.jpg">
+<meta name="theme-color" content="#1B2A7E">
+<link rel="icon" href="assets/img/favicon.png">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png">
+<link rel="preload" href="assets/fonts/nunito.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+</head>
+<body>
+
+<header class="nav">
+  <a class="brand" href="#top" aria-label="savvi pals home">
+    <img class="lg-day" src="assets/img/logo.png" alt="savvi pals" width="150" height="31">
+    <img class="lg-night" src="assets/img/logo-white.png" alt="" width="150" height="31">
+  </a>
+  <nav class="links" aria-label="Sections">
+    <a href="#faces">Weather faces</a>
+    <a href="#pals">Meet the pals</a>
+    <a href="#night">Night mode</a>
+    <a href="#setup">Setup</a>
+    <a href="#faq">FAQ</a>
+  </nav>
+  <a class="btn sm" href="https://www.etsy.com/shop/ClarkCustomMade" rel="noopener">Shop on Etsy</a>
+</header>
+
+<main id="top">
+
+<section class="hero band">
+  <div class="hero-copy">
+    <p class="kicker">savvi pals · your bedside buddy</p>
+    <h1>A little robot clock that wakes up with&nbsp;you.</h1>
+    <p class="lede">savvi pals are tiny Wi‑Fi clocks with an animated face. Every morning yours yawns, stretches and acts out the weather, so you know to grab a jacket before you've even found your phone.</p>
+    <div class="ctas">
+      <a class="btn" href="https://www.etsy.com/shop/ClarkCustomMade" rel="noopener">Shop on Etsy</a>
+      <a class="btn ghost" href="#faces">See the faces</a>
+    </div>
+    <ul class="facts">
+      <li><b>4</b> robot pals</li>
+      <li><b>6</b> colors</li>
+      <li><b>2 min</b> setup, no app</li>
+    </ul>
+  </div>
+  <figure class="hero-pic">
+    <img src="assets/img/hero-juno.webp" alt="Juno, an orange savvi pal robot clock, smiling on a walnut desk" width="1300" height="2037" fetchpriority="high">
+    <figcaption>Juno in orange. 4.5 in tall.</figcaption>
+  </figure>
+</section>
+
+<section class="faces band" id="faces">
+  <div class="faces-inner">
+    <div class="demo">
+      <div class="bezel">
+        <div class="screen">
+          <img id="scr" src="assets/img/screens/nice.webp" alt="" width="1920" height="1032">
+        </div>
+      </div>
+      <div class="chips" role="tablist" aria-label="Weather" id="chips"></div>
+    </div>
+    <div class="faces-copy">
+      <h2>It acts out the weather.</h2>
+      <p>Fifteen minutes before your alarm, the sleeping face starts to stir and the screen warms from red to amber. Tap it and it yawns, stretches and blinks awake. Then it shows you the day.</p>
+      <p class="say" id="say" aria-live="polite"></p>
+      <p class="fine">Every screen on this page is the clock's real firmware, not a mock‑up.</p>
+    </div>
+  </div>
+</section>
+
+<section class="pals band" id="pals">
+  <div class="head">
+    <h2>Meet the savvi pals.</h2>
+    <p>Four bodies, one smart head. Every pal has the same 1.47 in color touch screen and the same personality.</p>
+  </div>
+  <div class="cards" id="cards"></div>
+</section>
+
+<section class="colors band" id="colors">
+  <div class="colors-inner">
+    <div class="colors-copy">
+      <h2>Six colors. Pick your pal.</h2>
+      <p>Each head is printed in the color you choose, with white and black details.</p>
+      <div class="seg" id="robots" role="tablist" aria-label="Robot"></div>
+      <div class="swatches" id="swatches" role="radiogroup" aria-label="Color"></div>
+      <p class="pick"><span id="pickname">Juno in orange</span> · <a href="https://www.etsy.com/shop/ClarkCustomMade" rel="noopener">Choose it on Etsy</a></p>
+    </div>
+    <figure class="color-pic"><img id="colorimg" src="assets/img/colors/juno-orange.webp" alt="Juno in orange" width="800" height="771"></figure>
+  </div>
+</section>
+
+<section class="night band" id="night">
+  <div class="night-inner">
+    <div class="night-copy">
+      <h2>Easy on the eyes at night.</h2>
+      <p>After bedtime the screen drops to a dim red: the time, the temperature and a sleepy face. Nothing bright or blue to keep you awake, and no phone on the nightstand.</p>
+      <p class="hint">Drag the slider to switch the lights off.</p>
+    </div>
+    <div class="compare" id="compare">
+      <img src="assets/img/day-tilly.webp" alt="Tilly in red on a desk in daylight, smiling" width="1400" height="1400">
+      <img class="top" id="nightimg" src="assets/img/night-tilly.webp" alt="The same desk at night, Tilly's screen glowing dim red" width="1400" height="1400">
+      <div class="handle" id="handle"></div>
+      <label class="sr" for="slide">Day to night</label>
+      <input type="range" id="slide" min="0" max="100" value="50">
+    </div>
+  </div>
+</section>
+
+<section class="more band">
+  <div class="head">
+    <h2>Small clock, plenty to say.</h2>
+  </div>
+  <div class="feats">
+    <article><img src="assets/img/screens/storm.webp" alt="Clock screen with an angry face and a severe thunderstorm warning" width="1920" height="1032" loading="lazy"><h3>Heads up on storms</h3><p>Severe weather warnings show right on the screen, and the face lets you know it means it.</p></article>
+    <article><img src="assets/img/screens/forecast.webp" alt="Clock screen with the forecast for now, evening, night and morning" width="1920" height="1032" loading="lazy"><h3>Tap for the forecast</h3><p>Tap the case for the next few hours, temperature, wind and chance of rain.</p></article>
+    <article><img src="assets/img/screens/big.webp" alt="Clock screen with large time, high and low, sunrise and sunset" width="1920" height="1032" loading="lazy"><h3>Just the time, big</h3><p>Prefer it plain? Switch to a large clock with the high, low, sunrise and sunset.</p></article>
+  </div>
+  <ul class="ticks">
+    <li><b>Tap, turn, shake.</b> A motion sensor inside lets you change screens without touching a button.</li>
+    <li><b>Morning brief.</b> One tap after waking: the day ahead, plus On this day.</li>
+    <li><b>Props.</b> Beanie, umbrella, sunglasses and a stray leaf. Turn them off if you like it calm.</li>
+    <li><b>Keeps itself current.</b> New faces and fixes arrive over Wi‑Fi on their own.</li>
+  </ul>
+</section>
+
+<section class="made band" id="made">
+  <div class="made-inner">
+    <div class="phone"><video src="assets/video/juno-exploded.mp4" poster="assets/img/exploded-poster.jpg" muted loop playsinline autoplay preload="metadata" aria-label="Juno coming apart to show the touch display, printed bracket and case parts"></video></div>
+    <div class="made-copy">
+      <h2>Printed and built by hand.</h2>
+      <p>Each savvi pal is 3D printed and put together by hand in Georgia, one at a time, around an ESP32 touch display. Look closely and you'll see fine layer lines. That's how you can tell it was printed, not molded.</p>
+      <dl class="specs">
+        <div><dt>Screen</dt><dd>1.47 in color touch display</dd></div>
+        <div><dt>Brains</dt><dd>ESP32‑C6 with Wi‑Fi and a motion sensor</dd></div>
+        <div><dt>Wi‑Fi</dt><dd>2.4 GHz home networks</dd></div>
+        <div><dt>Power</dt><dd>USB</dd></div>
+      </dl>
+    </div>
+  </div>
+</section>
+
+<section class="setup band" id="setup">
+  <div class="head"><h2>Set up in about two minutes.</h2><p>No app and no account. Your phone's browser does it all.</p></div>
+  <ol class="steps">
+    <li><b>Plug it in.</b><span>Your pal wakes up and shows a setup screen.</span></li>
+    <li><b>Scan the code.</b><span>Your phone joins the pal's own savvipals Wi‑Fi and opens the setup page.</span></li>
+    <li><b>Pick your Wi‑Fi and ZIP.</b><span>Enter a US ZIP or Canadian postal code for local weather. Done.</span></li>
+  </ol>
+</section>
+
+<section class="faq band" id="faq">
+  <div class="head"><h2>Questions</h2></div>
+  <div class="qs">
+    <details><summary>Do I need an app or an account?</summary><p>No. Setup happens in your phone's browser, and the settings page lives on the clock itself at savvipals.local.</p></details>
+    <details><summary>Is there a monthly fee?</summary><p>No. Weather, updates and every face are included.</p></details>
+    <details><summary>What Wi‑Fi does it need?</summary><p>A regular 2.4 GHz home network. Most routers have one, even when they also offer 5 GHz.</p></details>
+    <details><summary>Can I turn off the weather act or the props?</summary><p>Yes. Act out the weather, props, what to wear and wake up gently are all switches in settings, along with °F or °C.</p></details>
+    <details id="size"><summary>How big is it?</summary><p>Small enough for any nightstand. These are the CAD drawings, in millimeters and inches (width × height × depth).</p>
+      <div class="seg" id="sizetabs" role="tablist" aria-label="Robot size"></div>
+      <figure class="bp"><img id="sizeimg" src="assets/img/size-juno.webp" alt="Juno blueprint: 71 mm (2.8 in) wide, 115 mm (4.5 in) tall, 41 mm (1.6 in) deep" width="1600" height="1044" loading="lazy"><figcaption id="sizecap">Juno: 71 × 115 × 41 mm (2.8 × 4.5 × 1.6 in)</figcaption></figure></details>
+    <details><summary>Is it a toy?</summary><p>No. It's a clock with small parts. Keep it away from children under 12.</p></details>
+    <details><summary>Where's the owner's guide?</summary><p>Faces, gestures and settings are explained in the <a href="https://metalman81.github.io/savvi_howto/guide" rel="noopener">owner's guide</a>. The quick‑start card in the box links to it too.</p></details>
+  </div>
+</section>
+
+<section class="cta band">
+  <h2>Bring a pal home.</h2>
+  <p>Made to order in your choice of robot and color.</p>
+  <a class="btn light" href="https://www.etsy.com/shop/ClarkCustomMade" rel="noopener">Shop savvi pals on Etsy</a>
+</section>
+
+</main>
+
+<footer class="foot band">
+  <img src="assets/img/logo-white.png" alt="savvi pals" width="140" height="29" loading="lazy">
+  <p>Your bedside buddy. Handmade in Georgia by Clark Custom Made.</p>
+  <p class="links2"><a href="https://www.etsy.com/shop/ClarkCustomMade" rel="noopener">Etsy shop</a> <a href="https://metalman81.github.io/savvi_howto/guide" rel="noopener">Owner's guide</a> <a href="#faq">FAQ</a></p>
+  <p class="small">© 2026 Clark Custom Made. Not a toy: keep away from children under 12.</p>
+</footer>
+
+<script src="assets/site.js"></script>
+</body>
+</html>
