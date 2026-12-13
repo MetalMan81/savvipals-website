@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>savvi pals guide</title>
+<meta name="description" content="Set up your savvi pal, meet its faces, and learn every tap, hold and gesture.">
+<link rel="icon" href="../img/savvi-pals-logo.png">
+<style>
+  :root {
+    --navy: #1b2a7e; --red: #d7262e; --sun: #f2c53d;
+    --ink: #1d1f2e; --muted: #5d6178; --bg: #f4f5fb; --card: #ffffff; --line: #dfe2ee;
+    --screen: #080808;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --ink: #eceef8; --muted: #a8adc6; --bg: #12141f; --card: #1b1e2c; --line: #2c3046; --navy: #9fb0ff; }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+         font: 16px/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif; }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 0 16px 64px; }
+  header { padding: 28px 0 8px; text-align: center; }
+  header img { width: 180px; max-width: 60%; height: auto; }
+  header p { margin: 6px 0 0; color: var(--muted); }
+  nav { position: sticky; top: 0; z-index: 5; background: var(--bg); padding: 10px 0; margin: 8px 0 0;
+        display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; border-bottom: 1px solid var(--line); }
+  nav::-webkit-scrollbar { display: none; }
+  nav a { flex: none; padding: 7px 14px; border-radius: 999px; background: var(--card); border: 1px solid var(--line);
+          color: var(--ink); text-decoration: none; font-size: 14px; font-weight: 600; }
+  nav a:hover { border-color: var(--navy); }
+  h2 { color: var(--navy); font-size: 26px; line-height: 1.2; margin: 44px 0 6px; scroll-margin-top: 64px; }
+  h2::after { content: ""; display: block; width: 44px; height: 4px; border-radius: 2px; background: var(--red); margin-top: 10px; }
+  h3 { font-size: 18px; margin: 28px 0 6px; }
+  p.lead { color: var(--muted); margin-top: 10px; }
+  a { color: var(--navy); }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 18px 20px; margin: 14px 0; }
+  ol.steps { list-style: none; padding: 0; margin: 0; counter-reset: s; }
+  ol.steps > li { position: relative; padding: 0 0 16px 48px; counter-increment: s; }
+  ol.steps > li::before { content: counter(s); position: absolute; left: 0; top: 0; width: 32px; height: 32px; border-radius: 50%;
+          background: var(--navy); color: #fff; font-weight: 700; display: grid; place-items: center; }
+  @media (prefers-color-scheme: dark) { ol.steps > li::before { color: #12141f; } }
+  .note { border-left: 4px solid var(--sun); background: var(--card); border-radius: 0 12px 12px 0; padding: 12px 16px; margin: 14px 0; }
+  .grid { display: grid; gap: 14px; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); margin-top: 14px; }
+  .tile { background: var(--card); border: 1px solid var(--line); border-radius: 16px; overflow: hidden; }
+  .tile .screen { background: var(--screen); display: grid; place-items: center; aspect-ratio: 320 / 172; }
+  .tile .screen img { width: 100%; height: 100%; object-fit: contain; display: block; }
+  .tile .screen.face img { width: 100%; height: 100%; object-fit: contain; }
+  .tile div.t { padding: 10px 14px 14px; }
+  .tile b { display: block; }
+  .tile span { color: var(--muted); font-size: 14px; }
+  .shots { display: grid; gap: 18px; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); margin-top: 14px; }
+  .shots figure { margin: 0; }
+  .shots img { width: 100%; max-width: 420px; margin: 0 auto; height: auto; border-radius: 14px; border: 1px solid var(--line); display: block; }
+  .shots figcaption { font-size: 14px; color: var(--muted); margin-top: 6px; text-align: center; }
+  .shots a { display: block; }
+  table { width: 100%; border-collapse: collapse; background: var(--card); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; margin: 12px 0; font-size: 15px; }
+  th, td { text-align: left; vertical-align: top; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+  th { width: 38%; font-weight: 600; }
+  tr:last-child th, tr:last-child td { border-bottom: 0; }
+  thead th { background: var(--navy); color: #fff; width: auto; }
+  @media (prefers-color-scheme: dark) { thead th { color: #12141f; } }
+  .g { display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: .02em; color: var(--navy); border: 1px solid var(--navy);
+       border-radius: 6px; padding: 0 6px; margin-right: 4px; white-space: nowrap; }
+  .day { display: grid; gap: 0; margin-top: 14px; }
+  .day div { display: grid; grid-template-columns: 112px 1fr; gap: 14px; padding: 12px 0; border-bottom: 1px dashed var(--line); }
+  .day div:last-child { border-bottom: 0; }
+  .day b { color: var(--navy); }
+  footer { margin-top: 56px; color: var(--muted); font-size: 13px; text-align: center; }
+  @media (max-width: 520px) { th { width: 44%; } .day div { grid-template-columns: 84px 1fr; } h2 { font-size: 23px; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <img src="../img/savvi-pals-logo.png" alt="savvi pals">
+  <p>Your bedside buddy. The full guide.</p>
+</header>
+
+<nav aria-label="Sections">
+  <a href="#setup">Set up</a>
+  <a href="#day">A day with your savvi pal</a>
+  <a href="#faces">Faces</a>
+  <a href="#settings">Make it yours</a>
+  <a href="#gestures">Taps &amp; gestures</a>
+  <a href="#help">Help</a>
+</nav>
+
+<!-- ============ SET UP ============ -->
+<h2 id="setup">Set up</h2>
+<p class="lead">About two minutes with your phone's camera. No app, no account.</p>
+<div class="card">
+  <ol class="steps">
+    <li><b>Plug your savvi pal in</b> with the included USB-A to USB-C cable and a USB-A phone charger. USB-C to USB-C cables won't power it. In a moment the screen says <b>Scan to set up</b>.</li>
+    <li><b>Scan the code on your savvi pal's screen</b> with your phone's camera and tap <b>Join "savvipals-…"</b>. Your savvi pal says <b>Joined!</b> and the setup page opens on your phone.</li>
+    <li><b>Pick your home Wi-Fi</b>, type its password and your ZIP code (or Canadian postal code), then tap <b>Save</b>. Your savvi pal says <b>Connected!</b> and sets its own time zone.</li>
+  </ol>
+</div>
+<div class="note"><b>Your Wi-Fi must be 2.4 GHz.</b> If your router shows "MyHome" and "MyHome-5G", pick the one without 5G. Networks with a sign-in page (hotels, dorms, work) won't work.</div>
+<h3>If something doesn't go to plan</h3>
+<table>
+  <tr><th>The camera won't scan the code</th><td>Tap your savvi pal's screen to see its Wi-Fi name and password. Join that network in your phone's Wi-Fi settings, then go to <b>192.168.4.1</b> in your browser.</td></tr>
+  <tr><th>The setup page didn't open</th><td>Scan the new code your savvi pal shows after <b>Joined!</b>, or go to <b>192.168.4.1</b> while joined to your savvi pal's Wi-Fi.</td></tr>
+  <tr><th>Your phone says "no internet"</th><td>That's normal during setup. Stay connected to your savvi pal's Wi-Fi.</td></tr>
+  <tr><th>"Couldn't connect"</th><td>Your savvi pal shows the reason on its screen and your phone. Usually a mistyped password (it's case-sensitive) or a 5 GHz network.</td></tr>
+  <tr><th>"ZIP code wasn't found"</th><td>Check the code and save again.</td></tr>
+</table>
+
+<!-- ============ A DAY ============ -->
+<h2 id="day">A day with savvi pals</h2>
+<p class="lead">You don't need to touch your savvi pal for any of this. Times are the defaults; change them on the settings page.</p>
+<div class="card day">
+  <div><b>Dawn</b><span>From 15 minutes before your wake-up time, the sleeping face starts to stir and its red glow warms to amber, like a sunrise.</span></div>
+  <div><b>6:15 AM</b><span>Your savvi pal wakes up on its own: a yawn, a stretch and a look around.</span></div>
+  <div><b>Morning</b><span>It acts out the day's weather, sometimes with a prop, and a line at the bottom tells you what to wear or take ("Umbrella. Trust me.").</span></div>
+  <div><b>All day</b><span>The weather act carries on until night. Double tap for your savvi pal's happy face instead. On a day with no weather to act out, the face shows how it feels about the weather, alerts or your stock.</span></div>
+  <div><b>8:00 PM</b><span>Evening. Press and hold the screen for about a second, then let go, to say good night early. Your savvi pal shows tomorrow's forecast, then dims.</span></div>
+  <div><b>10:30 PM</b><span>Night starts on its own: a dim red display with a sleeping face (or a big red clock) that won't light up the room.</span></div>
+</div>
+
+<!-- ============ FACES ============ -->
+<h2 id="faces">Faces</h2>
+<p class="lead">Every face is animated: your savvi pal blinks, glances and breathes, with lifelike eyes that catch the light. These clips come straight from your savvi pal's own drawing code.</p>
+
+<h3>Weather acts</h3>
+<p>From the wake-up until night, your savvi pal acts out the weather from the forecast, with a new gag every 8 seconds. Props can be turned off on the settings page.</p>
+<div class="grid">
+  <div class="tile"><div class="screen"><img loading="lazy" src="img/act-wake-cold.webp" alt="savvi pals waking up"></div><div class="t"><b>Waking up</b><span>Asleep in red, then a yawn and stretch at your wake-up time.</span></div></div>
+  <div class="tile"><div class="screen"><img loading="lazy" src="img/act-nice.webp" alt="Nice day act with sunglasses"></div><div class="t"><b>Nice</b><span>A grin, sparkles and a hop. Sunglasses when the sun is out. A cloud drifts by when it's cloudy, and a moon comes out after sunset.</span></div></div>
+  <div class="tile"><div class="screen"><img loading="lazy" src="img/act-cold.webp" alt="Cold act"></div><div class="t"><b>Cold</b><span>40°F or below in most places (see below): shivering and puffing breath, then pulling its beanie over its eyes.</span></div></div>
+  <div class="tile"><div class="screen"><img loading="lazy" src="img/act-freezing.webp" alt="Freezing act"></div><div class="t"><b>Freezing</b><span>25°F or below in most places, or freezing rain: icicles and frost, then it freezes solid and shakes off the ice.</span></div></div>
+  <div class="tile"><div class="screen"><img loading="lazy" src="img/act-snow.webp" alt="Snow act"></div><div class="t"><b>Snow</b><span>Catching flakes on its tongue until one lands on its nose. Snow piles up on its red beanie.</span></div></div>
+  <div class="tile"><div class="screen"><img loading="lazy" src="img/act-rain.webp" alt="Rain act"></div><div class="t"><b>Rain</b><span>A drop in the eye, then a shake like a wet dog. With props, a smug twirl of the umbrella.</span></div></div>
+  <div class="tile"><div class="screen"><img loading="lazy" src="img/act-storm.webp" alt="Storm act"></div><div class="t"><b>Storm</b><span>Lightning strikes and your savvi pal cowers, peeking out.</span></div></div>
+  <div class="tile"><div class="screen"><img loading="lazy" src="img/act-windy.webp" alt="Windy act"></div><div class="t"><b>Windy</b><span>20 mph or more: leaning into gusts until a big one squashes it, and a leaf splats on its eye.</span></div></div>
+  <div class="tile"><div class="screen"><img loading="lazy" src="img/act-fog.webp" alt="Fog act"></div><div class="t"><b>Fog</b><span>Peering through the mist, then "oh, there you are".</span></div></div>
+  <div class="tile"><div class="screen"><img loading="lazy" src="img/act-hot.webp" alt="Hot act"></div><div class="t"><b>Hot</b><span>A high of 90°F or more in most places: panting and melting flat, then peeking over its sunglasses.</span></div></div>
+  <div class="tile"><div class="screen"><img loading="lazy" src="img/act-muggy.webp" alt="Muggy act"></div><div class="t"><b>Muggy</b><span>Hot and humid: a sweaty squint and a long, sagging sigh.</span></div></div>
+</div>
+
+<h3>Cold for where you live</h3>
+<p>40°F is a cold morning in Florida but a mild one in Minnesota, so your savvi pal decides what counts as cold, freezing and hot from your ZIP or postal code. The temperatures above are for places with four seasons. If you feel the cold more or less than your neighbors, choose another option under "What counts as cold where you live" on the settings page.</p>
+<table>
+  <tr><td><b>Where</b></td><td><b>Freezing</b></td><td><b>Cold</b></td><td><b>Hot</b></td></tr>
+  <tr><td>Warm all year (Florida, Hawaii, Puerto Rico)</td><td>35°F</td><td>55°F</td><td>95°F</td></tr>
+  <tr><td>Mild winters (Texas, Georgia, California, Arizona and the Gulf states)</td><td>30°F</td><td>45°F</td><td>95°F</td></tr>
+  <tr><td>Four seasons (most states, and British Columbia)</td><td>25°F</td><td>40°F</td><td>90°F</td></tr>
+  <tr><td>Cold winters (the northern states, Ontario, Quebec and the Atlantic provinces)</td><td>10°F</td><td>25°F</td><td>85°F</td></tr>
+  <tr><td>Very cold winters (Alaska, the Prairies and the North)</td><td>−5°F</td><td>15°F</td><td>85°F</td></tr>
+</table>
+
+<h3>Just the eyes</h3>
+<p>Prefer a simpler look? Under "Face style" on the settings page, choose the full face, eyes and brows, or just eyes. Without a mouth the eyes grow larger and do the talking: they squint, glare, droop, roll, sparkle, close into happy arches, and still act out the weather. Pick their color too: white, teal, green, sky blue, purple, pink or amber. At night they glow a dim red as always.</p>
+<div class="grid">
+  <div class="tile"><div class="screen"><img loading="lazy" src="img/eyes-only.webp" alt="Just the eyes, white"></div><div class="t"><b>Just eyes</b><span>White, the default.</span></div></div>
+  <div class="tile"><div class="screen"><img loading="lazy" src="img/eyes-brows-teal.webp" alt="Eyes and brows in teal"></div><div class="t"><b>Eyes and brows</b><span>In teal, looking happy.</span></div></div>
+  <div class="tile"><div class="screen"><img loading="lazy" src="img/eyes-pink.webp" alt="Pink eyes"></div><div class="t"><b>Pink</b><span>Just eyes, in pink.</span></div></div>
+  <div class="tile"><div class="screen"><img loading="lazy" src="img/eyes-amber.webp" alt="Amber eyes"></div><div class="t"><b>Amber</b><span>Just eyes, in amber, looking happy.</span></div></div>
+</div>
+<p>Set every home screen corner to Nothing and the time goes small in the top left while the face or eyes fill the screen. A weather alert or the morning's line of advice brings the usual layout back while it shows.</p>
+
+<h3>An iris for lifelike eyes</h3>
+<p>Under "Iris", choose brown, hazel, green, blue or grey for a colored ring around the pupil. "Plain" keeps the simple black pupils.</p>
+<div class="grid">
+  <div class="tile"><div class="screen face"><img loading="lazy" src="img/iris-brown.webp" alt="Brown iris"></div><div class="t"><b>Brown</b><span>A warm brown iris.</span></div></div>
+  <div class="tile"><div class="screen face"><img loading="lazy" src="img/iris-blue.webp" alt="Blue iris"></div><div class="t"><b>Blue</b><span>A steel blue iris.</span></div></div>
+</div>
+
+<h3>Your savvi pal notices things</h3>
+<p>When the weather, your stock or an alert changes on the screen, your savvi pal glances over at it, and now and then it looks up at the time as the minute changes. Like you, it gets used to things and stops looking every time.</p>
+
+<h3>Happy face and moods</h3>
+<p>Double tap to switch from the weather to the happy face. On a day with no weather act (or with acting turned off), your savvi pal shows how it feels instead. Turn reactions on or off, preview them, or pick your own colors on the settings page.</p>
+<div class="grid">
+  <div class="tile"><div class="screen face"><img loading="lazy" src="img/face-happy.webp" alt="Happy face"></div><div class="t"><b>Happy</b><span>Winks, hums, hops, laughs and looks around. Also on a nice day, or when your stock is up 1% or more.</span></div></div>
+  <div class="tile"><div class="screen face"><img loading="lazy" src="img/face-sad.webp" alt="Sad face"></div><div class="t"><b>Sad</b><span>Rain or snow, or your stock down 1% or more.</span></div></div>
+  <div class="tile"><div class="screen face"><img loading="lazy" src="img/face-disgust.webp" alt="Disgusted face"></div><div class="t"><b>Disgusted</b><span>Muggy, foggy, smoky or hazy days.</span></div></div>
+  <div class="tile"><div class="screen face"><img loading="lazy" src="img/face-upset.webp" alt="Upset face"></div><div class="t"><b>Upset</b><span>Storms, weather warnings, extreme heat or cold, or your stock down 3% or more.</span></div></div>
+</div>
+
+<h3>When you pick your savvi pal up</h3>
+<div class="grid">
+  <div class="tile"><div class="screen face"><img loading="lazy" src="img/face-giggle.webp" alt="Giggle"></div><div class="t"><b>Giggle</b><span>Tap the case: your savvi pal giggles and the brightness steps down.</span></div></div>
+  <div class="tile"><div class="screen face"><img loading="lazy" src="img/face-spin.webp" alt="Spin"></div><div class="t"><b>Spin</b><span>Give your savvi pal a quarter turn and the face spins round with it.</span></div></div>
+  <div class="tile"><div class="screen face"><img loading="lazy" src="img/face-dizzy.webp" alt="Dizzy"></div><div class="t"><b>Snow globe</b><span>Shake it: everything floats about with falling snow, and your savvi pal gets dizzy.</span></div></div>
+</div>
+
+<!-- ============ SETTINGS ============ -->
+<h2 id="settings">Make it yours</h2>
+<p class="lead">Your savvi pal's settings page opens on your phone. Changes apply right away. Tap a screenshot below to see it full size.</p>
+<div class="card">
+  <ol class="steps">
+    <li><b>Hold your finger on your savvi pal's screen for 3 seconds.</b> A code appears with the word "Settings".</li>
+    <li><b>Scan it with your phone's camera</b> and tap the link. Your phone must be on the same Wi-Fi as your savvi pal.</li>
+    <li><b>Make your changes and tap Save.</b> The code works for 10 minutes after you last use it, so nobody else on your Wi-Fi can change your savvi pal without being in the room.</li>
+  </ol>
+  <p style="margin:6px 0 0;color:var(--muted);font-size:15px">On a computer: type the address shown under the code (like 192.168.1.50) into your browser, then type the computer code shown on your savvi pal and click <b>Unlock</b>.</p>
+</div>
+
+<h3>What you can change</h3>
+<table>
+  <tr><th>Morning</th><td>Turn the weather acting, props, the line of advice, the gentle wake-up or waking on its own on or off. Choose what counts as cold where you live. Turn on "On this day" for a bit of history after the wake-up. Tap a weather button to see that act on your savvi pal.</td></tr>
+  <tr><th>Face</th><td>Let the face react to the weather and alerts, or to your stock. Tap Happy, Sad, Disgusted or Upset to preview. Choose the face style (full face, eyes and brows, or just eyes), the eye color, and an iris color for more lifelike eyes. Choose Custom face colors for the brows and mouth.</td></tr>
+  <tr><th>Home screen</th><td>Face or big clock by day; sleeping face or big red clock at night. Pick what goes in each corner: weather, high and low, a stock, sunrise and sunset, the date, or nothing. With every corner set to nothing, the face fills the screen. A live preview shows your choices.</td></tr>
+  <tr><th>Daily schedule</th><td>When evening starts (the earliest you can say good night), when night starts, your wake-up time, and when the day starts.</td></tr>
+  <tr><th>Display</th><td>°F or °C, a 12- or 24-hour clock, the time zone, and day and night brightness. Your savvi pal shows each brightness as you slide.</td></tr>
+  <tr><th>Personal</th><td>Add your first name to the greetings.</td></tr>
+  <tr><th>Stock</th><td>Show a stock's price and today's change in a corner. Needs a free key from Finnhub (see below).</td></tr>
+  <tr><th>Updates</th><td>New versions install over Wi-Fi at 3 AM. Turn this off to be asked first.</td></tr>
+</table>
+<div class="shots">
+  <figure><a href="img/settings-morning.webp" target="_blank" rel="noopener"><img loading="lazy" src="img/settings-morning.webp" alt="Morning settings"></a><figcaption>Morning</figcaption></figure>
+  <figure><a href="img/settings-face-style.webp" target="_blank" rel="noopener"><img loading="lazy" src="img/settings-face-style.webp" alt="Face style, eye color and iris settings"></a><figcaption>Face style, eye color and iris</figcaption></figure>
+  <figure><a href="img/settings-face.webp" target="_blank" rel="noopener"><img loading="lazy" src="img/settings-face.webp" alt="Face reaction and color settings"></a><figcaption>Face reactions and colors</figcaption></figure>
+  <figure><a href="img/settings-home-screen.webp" target="_blank" rel="noopener"><img loading="lazy" src="img/settings-home-screen.webp" alt="Home screen settings"></a><figcaption>Home screen</figcaption></figure>
+  <figure><a href="img/settings-schedule.webp" target="_blank" rel="noopener"><img loading="lazy" src="img/settings-schedule.webp" alt="Daily schedule settings"></a><figcaption>Daily schedule</figcaption></figure>
+</div>
+
+<h3 id="stock">Adding a stock</h3>
+<div class="card">
+  <ol class="steps">
+    <li>Go to <b>finnhub.io/register</b> and sign up (free, no credit card). Copy the <b>API key</b> from your dashboard.</li>
+    <li>Open your savvi pal's settings page. Under <b>Stock</b>, choose a corner and enter a symbol, like AAPL. For an index, use a fund: SPY (S&amp;P 500), QQQ (Nasdaq 100) or DIA (Dow).</li>
+    <li>Paste your key into <b>Your free Finnhub key</b> and tap <b>Save</b>.</li>
+  </ol>
+  <p style="margin:6px 0 0;color:var(--muted);font-size:15px">Prices update every 5 minutes while the US market is open and may be delayed. Your key stays on your savvi pal.</p>
+</div>
+
+<!-- ============ GESTURES ============ -->
+<h2 id="gestures">Taps &amp; gestures</h2>
+<p class="lead">What each touch does depends on what your savvi pal is showing. <span class="g">Hold</span> means press, wait about a second, then let go.</p>
+
+<h3>Daytime face</h3>
+<table>
+  <thead><tr><th>Do this</th><th>What happens</th></tr></thead>
+  <tr><th><span class="g">Tap</span> anywhere</th><td>The forecast for the rest of the day. Tap again to close.</td></tr>
+  <tr><th><span class="g">Double tap</span></th><td>Switch between the weather act and the happy face. Each morning starts with the weather.</td></tr>
+  <tr><th><span class="g">Tap</span> top left</th><td>Switch between the face and a big clock. Day and night each remember their choice.</td></tr>
+  <tr><th><span class="g">Tap</span> bottom left, in the morning</th><td>Hide the line of advice and show your bottom corners for the rest of the day. <span class="g">Tap</span> again to bring it back. To turn it off for good, use Morning on the settings page.</td></tr>
+  <tr><th><span class="g">Tap</span> a weather alert</th><td>Read the alert's details, one page per tap. The last tap goes back to the face.</td></tr>
+  <tr><th><span class="g">Hold</span> in the evening</th><td>Say good night: tomorrow's forecast, then the night display.</td></tr>
+  <tr><th><span class="g">Hold</span> before noon</th><td>See "On this day" again (if it's turned on).</td></tr>
+</table>
+
+<h3>Big clock</h3>
+<table>
+  <thead><tr><th>Do this</th><th>What happens</th></tr></thead>
+  <tr><th><span class="g">Tap</span> top left</th><td>Back to the face.</td></tr>
+  <tr><th><span class="g">Tap</span> anywhere else</th><td>The forecast.</td></tr>
+</table>
+
+<h3>Evening, after good night</h3>
+<table>
+  <thead><tr><th>Do this</th><th>What happens</th></tr></thead>
+  <tr><th><span class="g">Double tap</span> or <span class="g">Hold</span></th><td>Changed your mind? Your savvi pal wakes back up.</td></tr>
+</table>
+
+<h3>Night</h3>
+<table>
+  <thead><tr><th>Do this</th><th>What happens</th></tr></thead>
+  <tr><th><span class="g">Tap</span></th><td>The forecast, still dim.</td></tr>
+  <tr><th><span class="g">Tap</span> the alert under the clock</th><td>Read the alert's details.</td></tr>
+  <tr><th><span class="g">Tap</span> top left</th><td>Switch between the sleeping face and a big red clock.</td></tr>
+  <tr><th><span class="g">Hold</span></th><td>Wake your savvi pal for half an hour; then it goes back to sleep on its own. Hold again to say good night sooner.</td></tr>
+  <tr><th><span class="g">Double tap</span></th><td>Nothing in the middle of the night, so a bump won't light up the room.</td></tr>
+</table>
+
+<h3>Dawn and wake-up</h3>
+<table>
+  <thead><tr><th>Do this</th><th>What happens</th></tr></thead>
+  <tr><th><span class="g">Tap</span>, <span class="g">Double tap</span> or <span class="g">Hold</span></th><td>Wake your savvi pal early, during the sunrise glow. If "Wake up on its own" is off, your savvi pal says "Good morning. Tap to start!" and waits for your tap.</td></tr>
+</table>
+
+<h3>Moving savvi pals</h3>
+<table>
+  <thead><tr><th>Do this</th><th>What happens</th></tr></thead>
+  <tr><th><span class="g">Tap the case</span></th><td>Steps the brightness down a level, then back round to the brightest (day 100, 65, 35, 15%; night 20, 8, 4, 1%). By day your savvi pal giggles. Tapping the screen doesn't count.</td></tr>
+  <tr><th><span class="g">Quarter turn</span></th><td>The face spins round the way you turned your savvi pal.</td></tr>
+  <tr><th><span class="g">Shake</span></th><td>Snow globe: the clock and face float about with falling snow, then settle, and your savvi pal gets dizzy.</td></tr>
+</table>
+
+<h3>Holding longer</h3>
+<table>
+  <thead><tr><th>Do this</th><th>What happens</th></tr></thead>
+  <tr><th><span class="g">Hold 3 s</span></th><td>The settings code. Tap to close it.</td></tr>
+  <tr><th><span class="g">Hold 10 s</span>, let go</th><td>Reset Wi-Fi only: your savvi pal forgets your network, keeps your other settings, and starts setup again.</td></tr>
+  <tr><th><span class="g">Hold 20 s</span>, let go</th><td>Erase everything, for example before giving your savvi pal away. Your savvi pal also makes itself a new setup password.</td></tr>
+  <tr><th>Let go early</th><td>Cancels a countdown.</td></tr>
+</table>
+
+<h3>Other screens</h3>
+<table>
+  <thead><tr><th>Screen</th><th>What to do</th></tr></thead>
+  <tr><th>Scan to set up</th><td><span class="g">Tap</span> to see your savvi pal's Wi-Fi name and password, <span class="g">Tap</span> again for the setup page's code.</td></tr>
+  <tr><th>No Wi-Fi</th><td>Your savvi pal started without Wi-Fi and keeps trying. <span class="g">Tap</span> to change Wi-Fi.</td></tr>
+  <tr><th>Change Wi-Fi?</th><td><span class="g">Tap</span> again to start setup (new router or Wi-Fi password), or wait for your savvi pal to reconnect. During setup, <span class="g">Hold 3 s</span> to go back to the clock.</td></tr>
+  <tr><th>Update available</th><td>Shows only when Updates is turned off. <span class="g">Tap</span> <b>Install now</b>, or <b>Later</b> to install at 3 AM. Left alone, it closes after 5 minutes and comes back the next time you touch your savvi pal. It never shows at night, and nothing installs until you choose.</td></tr>
+  <tr><th>Forecast, alert, On this day</th><td><span class="g">Tap</span> for the next page, or to close.</td></tr>
+</table>
+
+<!-- ============ HELP ============ -->
+<h2 id="help">Help</h2>
+<table>
+  <tr><th>New router or Wi-Fi password</th><td>Tap the <b>No Wi-Fi</b> screen (or, while your savvi pal shows the time, hold the screen 3 seconds) until it asks <b>Change Wi-Fi?</b>, tap again, and follow <a href="#setup">Set up</a>.</td></tr>
+  <tr><th>Wi-Fi goes down</th><td>Your savvi pal keeps the time and the last weather, shows a crossed-out Wi-Fi symbol, and reconnects by itself. After a power cut it may show <b>No Wi-Fi</b> until your router is back.</td></tr>
+  <tr><th>The time is wrong</th><td>Check the time zone on the settings page. "Automatic" uses your ZIP or postal code. On the Navajo Nation, choose <b>Mountain</b>.</td></tr>
+  <tr><th>Temperature differs from my app</th><td>Your savvi pal uses the National Weather Service (or Environment Canada) for your exact area, checked every 15 minutes. A degree or two of difference is normal.</td></tr>
+  <tr><th>Stock says "Not found" or "Check key"</th><td>Check the symbol, or paste your Finnhub key again and tap Save.</td></tr>
+  <tr><th>Your savvi pal's version</th><td>Shown while your savvi pal starts, at the bottom of the settings code screen, and at the bottom of the settings page.</td></tr>
+  <tr><th>Still stuck?</th><td>Message the shop you bought your savvi pal from. Every message gets an answer.</td></tr>
+</table>
+
+<h3>Privacy</h3>
+<p>Your savvi pal has no account and sends nothing about you. Your settings stay on your savvi pal. Weather and alerts come from the National Weather Service (US) and Environment and Climate Change Canada; "On this day" from Wikipedia; stock prices, if you add one, from Finnhub with your own key.</p>
+
+<h3>Care</h3>
+<p>Indoor use only. Keep dry. Not a toy; keep away from children under 12. Wipe with a dry, soft cloth.</p>
+
+<footer>
+  <p>savvi pals. Your bedside buddy.</p>
+  <p>Weather: National Weather Service and Environment and Climate Change Canada. Locations: GeoNames (CC BY 4.0). On this day: Wikipedia (CC BY-SA).</p>
+</footer>
+</div>
+</body>
+</html>
